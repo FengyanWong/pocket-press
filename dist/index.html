@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efdc">
+  <title>Pocket Press · The crossword desk</title>
+  <link rel="icon" href="swift.svg">
+  <link rel="stylesheet" href="press.css">
+  <script src="words.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../index.html" hidden id="home">Collection</a>
+      <div class="brand"><img src="swift.svg" alt="" width="104" height="75"><h1>Pocket Press</h1></div>
+      <nav aria-label="Editions and instructions">
+        <button data-action="book"><svg viewBox="0 0 24 24"><path d="M5 4h16v15q0 2-2 2H4q-2 0-2-2V8h3m0-4v15M9 8h4v5H9Zm7 0h2m-2 4h2m-9 5h9"/></svg>Editions</button>
+        <button data-action="daily" id="daily"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5h3"/></svg>Daily</button>
+        <button data-action="help" aria-label="How to play" title="How to play" class="help">?</button>
+      </nav>
+    </header>
+    <div class="folio"><span id="edition"></span><span class="slug">The crossword desk</span><span>Swaps <b id="swaps">0</b><span class="sep">✦</span>Par <b id="par"></b></span></div>
+    <div class="layout">
+      <section class="puzzle" aria-label="Typesetting desk">
+        <div id="grid" role="group" aria-label="Crossword"></div>
+        <div class="tools">
+          <button id="undo" data-action="undo" title="Undo last swap (Z)"><svg viewBox="0 0 24 24"><path d="m8 5-6 6 6 6M3 11h11q7 0 7 8"/></svg>Undo</button>
+          <button id="reset" data-action="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>Reset</button>
+          <button class="ink" id="hint" data-action="hint">Hint</button>
+        </div>
+      </section>
+      <section class="copy" aria-label="Clues">
+        <p id="message" aria-live="polite"></p>
+        <div class="clues">
+          <div><h2>Across <span>→</span></h2><div id="across"></div></div>
+          <div><h2>Down <span>↓</span></h2><div id="down"></div></div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <button data-action="book" class="progress">Editions <b id="score"></b></button>
+      <div id="trail"></div>
+    </footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading"><div id="inner"></div></dialog>
+  <noscript>Enable JavaScript to play Pocket Press.</noscript>
+</body>
+</html>
